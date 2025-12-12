@@ -331,31 +331,54 @@ const removeIndex = (n) => {
 /* ESERCIZIO 20
   Scrivi una funzione per selezionare l'elemento dotato di id "container" all'interno della pagina.
 */
-
+const selectContainer = () => {
+  const container = document.getElementById("container");
+};
 /* ESERCIZIO 21
   Scrivi una funzione per selezionare ogni tag <td> all'interno della pagina.
 */
+const selectTd = () => {
+  const td = document.querySelectorAll("td");
+  return td;
+};
 
 /* ESERCIZIO 22
   Scrivi una funzione che, tramite un ciclo, stampa in console il testo contenuto in ogni tag <td> all'interno della pagina.
 */
-
+const TdTExt = () => {
+  let td = selectTd();
+  td.forEach((element) => console.log(element.innerText));
+};
 /* ESERCIZIO 23
   Scrivi una funzione per aggiungere un background di colore rosso a ogni link all'interno della pagina.
 */
-
+const redLinks = () => {
+  const links = document.querySelectorAll("a");
+  links.forEach((element) => (element.style.backgroundColor = "red"));
+};
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
 */
-
+const addList = (string) => {
+  const list = document.getElementById("myList");
+  const li = document.createElement("li");
+  li.innerText = string;
+  list.appendChild(li);
+};
 /* ESERCIZIO 25
-  Scrivi una funzione per svuotare la lista non ordinata con id "myList".
+Scrivi una funzione per svuotare la lista non ordinata con id "myList".
 */
-
+const emptierList = (string) => {
+  const list = document.getElementById("myList");
+  list.innerHTML = "";
+};
 /* ESERCIZIO 26
   Scrivi una funzione per aggiungere ad ogni tag <tr> la classe CSS "test"
 */
-
+const selectTr = () => {
+  const tr = document.querySelectorAll("tr");
+  tr.forEach((element) => element.classList.add("test"));
+};
 // [EXTRA] JS Avanzato
 
 /* ESERCIZIO 27
