@@ -47,32 +47,73 @@ me.skills.pop();
 /* ESERCIZIO 1
   Crea una funzione chiamata "dice": deve generare un numero casuale tra 1 e 6.
 */
-
+function dice() {
+  let number = Math.ceil(Math.random() * 6);
+  return number;
+}
 /* ESERCIZIO 2
   Crea una funzione chiamata "whoIsBigger" che riceve due numeri come parametri e ritorna il maggiore dei due.
 */
-
+function whoIsBigger(n1, n2) {
+  if (n1 > n2) return n1;
+  else return n2;
+}
 /* ESERCIZIO 3
   Crea una funzione chiamata "splitMe" che riceve una stringa come parametro e ritorna un'array contenente ogni parola della stringa.
 
   Es.: splitMe("I love coding") => ritorna ["I", "Love", "Coding"]
 */
+function splitMe(string) {
+  let NewString = [];
+  let splittedString = string.split(" ");
+  splittedString.forEach((word) => {
+    upperCaseWord = word.charAt(0).toUpperCase();
+    slicedWord = word.slice(1);
+    finalWord = upperCaseWord + slicedWord;
+    NewString.push(finalWord);
+  });
+  return NewString;
+}
 
 /* ESERCIZIO 4
   Crea una funzione chiamata "deleteOne" che riceve una stringa e un booleano come parametri.
   Se il valore booleano è true la funzione deve ritornare la stringa senza il primo carattere, altrimenti la deve ritornare senza l'ultimo.
 */
-
+function deleteOne(string, boolean) {
+  if (boolean) return string.slice(1);
+  else return string.slice(0, string.length - 1);
+}
 /* ESERCIZIO 5
   Crea una funzione chiamata "onlyLetters" che riceve una stringa come parametro e la ritorna eliminando tutte le cifre numeriche.
 
   Es.: onlyLetters("I have 4 dogs") => ritorna "I have dogs"
 */
+function onlyLetters(string) {
+  let noNumbersString = [];
+  let splittedString = string.split(" ");
+  splittedString.forEach((element) => {
+    let wordsSplit = element.split("");
+    let arrrayWithoutN = [];
+    wordsSplit.forEach((element) => {
+      if (!isNaN(element)) element.slice(0);
+      else arrrayWithoutN.push(element);
+    });
+    let stringNoNumber = arrrayWithoutN.join("");
+    noNumbersString.push(stringNoNumber);
+  });
+  return noNumbersString.join(" ");
+}
+
+// MI SONO RICORDATO 2 SECONDI DOPO AVERLO FINITO CHE POTEVO FARLO CON MAP IN DUE SECONDI
+//_______________________________________________________________________________________
 
 /* ESERCIZIO 6
   Crea una funzione chiamata "isThisAnEmail" che riceve una stringa come parametro e ritorna true se la stringa è un valido indirizzo email.
 */
-
+const isThisAnEmail = (string) => {
+  let newString = string.toLowerCase();
+  return newString.includes("@") && newString.includes(".com");
+};
 /* ESERCIZIO 8
   Scrivi una funzione chiamata "rollDice" che riceve un numero come parametro.
   Deve invocare la precedente funzione dice() il numero di volte specificato nel parametro, e deve tornare un oggetto contenente una proprietà "sum":
@@ -85,7 +126,16 @@ me.skills.pop();
       values: [3, 3, 4]
   }
 */
-
+function rollDice(n) {
+  let values = [];
+  for (let i = 0; i < n; i++) {
+    let num = dice();
+    values.push(num);
+  }
+  let sum = values.reduce((accumulator, currentvalue) => accumulator + currentvalue, 0);
+  const obj = { sum, values };
+  return obj;
+}
 // Arrays & Oggetti
 
 // NOTA: l'array "movies" usato in alcuni esercizi è definito alla fine di questo file
