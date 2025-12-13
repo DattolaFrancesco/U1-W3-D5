@@ -312,46 +312,27 @@ const halfTree = (n) => {
 
 */
 const tree = (n) => {
-  let asterisco = n - 1;
+  let numeroContatore = n - 1;
+  let space = " ";
+  let asterisco = "*";
+  let i = 0;
+  let riga = "";
   let giri = n;
-  let array1 = [];
-  let array2 = [];
-  let array3 = [];
-
-  if (asterisco < 0) return;
-  for (let i = 0; i < giri; i++) {
-    if (i >= asterisco) array1.push("*");
-    else {
-      array1.push(" ");
+  while (i < n) {
+    for (let j = 0; j < giri; j++) {
+      if (j >= numeroContatore) riga += asterisco;
+      else riga += space;
     }
+    numeroContatore--;
+    giri++;
+    console.log(riga);
+    riga = "";
+    i++;
   }
-  asterisco--;
-  giri++;
-  console.log(array1.join(""));
-  for (let i = 0; i < giri; i++) {
-    if (i >= asterisco) array2.push("*");
-    else {
-      array2.push(" ");
-    }
-  }
-  asterisco--;
-  giri++;
-  console.log(array2.join(""));
-  for (let i = 0; i < giri; i++) {
-    if (i >= asterisco) array3.push("*");
-    else {
-      array3.push(" ");
-    }
-  }
-  asterisco--;
-  giri++;
-  console.log(array3.join(""));
 };
-tree(3);
 /* ESERCIZIO 29
   Crea una funzione chiamata "isItPrime" che riceve un numero come parametro e ritorna true se il numero fornito è un numero primo.
 */
-
 /* Questo array viene usato per gli esercizi. Non modificarlo. */
 const movies = [
   {
